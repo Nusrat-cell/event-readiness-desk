@@ -246,5 +246,67 @@
    "events_this_year": 4,
    "events_last_year": 4
   }
+ ],
+ "records": [
+  {
+   "customer": "Nordlys Events",
+   "contacts": [
+    {
+     "date": "2026-12-16",
+     "person": "Maja Lindqvist",
+     "note": "asked about lead retrieval"
+    },
+    {
+     "date": "2026-11-02",
+     "person": "Tobias Ahlgren",
+     "note": "renewal intro"
+    }
+   ],
+   "next_action": {
+    "what": "send lead retrieval demo link",
+    "due": "2026-12-18",
+    "owner": "Sofie"
+   }
+  },
+  {
+   "customer": "Kontor Partners",
+   "contacts": [
+    {
+     "date": "2026-12-11",
+     "person": "Ida Holm",
+     "note": "feedback meeting not booked yet"
+    }
+   ],
+   "next_action": {
+    "what": "book feedback meeting for Health Data Expo",
+    "due": "2026-12-17",
+    "owner": "Sofie"
+   }
+  },
+  {
+   "customer": "Aurora Summits",
+   "contacts": [
+    {
+     "date": "2026-10-20",
+     "person": "Elias Brandt",
+     "note": "renewal mentioned"
+    }
+   ]
+  },
+  {
+   "customer": "Fjordline Meetings",
+   "contacts": [
+    {
+     "date": "2026-12-09",
+     "person": "Karen Vik",
+     "note": "quote sent"
+    }
+   ],
+   "next_action": {
+    "what": "check the quote was received",
+    "due": "2026-12-23",
+    "owner": "Sofie"
+   }
+  }
  ]
 }

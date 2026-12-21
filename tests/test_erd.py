@@ -5,6 +5,7 @@ from erd.printers import check_printers
 from erd.readiness import event_status, share_on_track
 from erd.desk import triage, quiet_escalations
 from erd.renewals import renewal_actions, feedback_due, upsell_signals
+from erd.crm import follow_ups, gone_quiet, who_to_call
 from erd.util import working_days_before
 from erd.report import build, render
 
@@ -117,3 +118,23 @@ def test_report_renders_without_long_dashes_and_lists_red_event():
     text = render(build(DATA, TODAY))
     assert "Retail Tech Forum" in text and "[RED" in text
     assert "\u2013" not in text and "\u2014" not in text
+
+
+def test_follow_ups_sorted_by_how_late():
+    f = follow_ups(DATA["records"], TODAY)
+    assert [x["customer"] for x in f] == ["Kontor Partners", "Nordlys Events"]
+    assert f[0]["days_overdue"] == 4
+
+
+def test_future_follow_up_is_not_listed():
+    assert all(x["customer"] != "Fjordline Meetings" for x in follow_ups(DATA["records"], TODAY))
+
+
+def test_customer_gone_quiet_needs_no_plan():
+    g = gone_quiet(DATA["records"], TODAY)
+    assert [x["customer"] for x in g] == ["Aurora Summits"]
+
+
+def test_who_to_call_uses_latest_contact():
+    assert who_to_call(DATA["records"], "Nordlys Events") == "Maja Lindqvist"
+    assert who_to_call(DATA["records"], "Nobody Inc") is None

@@ -13,6 +13,7 @@ Everything in `data/` is made up (four fictional organisers and a handful of eve
 - **Printer check** (`erd/printers.py`). Roll width against badge width, firmware, a passed test print, a spare, and whether the number of printers can handle the first rush at the door.
 - **Event readiness** (`erd/readiness.py`). Each event gets a setup deadline of five working days before doors and a red, amber or green status. It also gives the share of events that are on track, to compare with a 90 percent target.
 - **Support desk** (`erd/desk.py`). A complaint like "printer says offline again" is matched to a known fix with steps. Anything unknown comes back with a list of what to collect before calling a developer. Escalations where the customer has heard nothing for more than two days, and tickets with no owner, are listed so nothing gets left behind.
+- **Customer records** (`erd/crm.py`). A small CRM style log: who we spoke to and when, the next action we promised, and who is overdue. It also lists customers that have gone quiet with nothing planned, and returns the person we last spoke to so support does not write to the wrong contact.
 - **Renewals and growth** (`erd/renewals.py`). Renewal quotes should go out more than 30 days before the contract ends. It lists the late and nearly late ones, first events that still need a feedback meeting within 7 days, and plain reasons to call a customer (a queue at the door, more events than last year, a question about lead retrieval).
 
 ## What worked and what didn't
@@ -31,7 +32,8 @@ What it does not do: it never talks to a real printer or ticketing system, it is
     erd/printers.py   printer fleet checks
     erd/readiness.py  event status
     erd/desk.py       triage and quiet escalations
+    erd/crm.py        contact log and promised follow-ups
     erd/renewals.py   quotes, growth signals, feedback meetings
     erd/report.py     the weekly plan
     data/             made up portfolio and the runbook
-    tests/            18 tests
+    tests/            22 tests

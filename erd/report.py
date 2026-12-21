@@ -4,6 +4,7 @@ import sys
 from .util import d
 from .readiness import event_status, share_on_track
 from .desk import quiet_escalations
+from .crm import follow_ups, gone_quiet
 from .renewals import renewal_actions, upsell_signals, feedback_due
 
 
@@ -16,6 +17,8 @@ def build(data, today):
         "renewals": renewal_actions(data["contracts"], today),
         "upsell": upsell_signals(data["accounts"]),
         "feedback": feedback_due(data["events"], today),
+        "follow_ups": follow_ups(data["records"], today),
+        "gone_quiet": gone_quiet(data["records"], today),
     }
 
 
@@ -38,6 +41,10 @@ def render(rep):
     lines += [f"  {r['customer']}: {r['msg']}" for r in rep["renewals"]] or ["  none"]
     lines += ["", "Feedback meetings:"]
     lines += [f"  {f['customer']} ({f['event']}): {f['msg']}" for f in rep["feedback"]] or ["  none"]
+    lines += ["", "Promised follow-ups that are due:"]
+    lines += [f"  {f['customer']}: {f['action']} ({f['owner']}, {f['days_overdue']} days overdue)" for f in rep["follow_ups"]] or ["  none"]
+    lines += ["", "Customers gone quiet:"]
+    lines += [f"  {g['customer']}: {g['msg']}" for g in rep["gone_quiet"]] or ["  none"]
     lines += ["", "Reasons to call:"]
     lines += [f"  {u['customer']}: {u['msg']}" for u in rep["upsell"]] or ["  none"]
     return "\n".join(lines)
