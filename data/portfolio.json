@@ -1,0 +1,250 @@
+{
+ "events": [
+  {
+   "name": "Green Futures Summit",
+   "customer": "Nordlys Events",
+   "date": "2027-01-14",
+   "template": "A6",
+   "expected": 900,
+   "first_event": false,
+   "integration": "ticketing",
+   "steps": {
+    "template_approved": true,
+    "attendees_loaded": true,
+    "printers_assigned": true,
+    "checkin_flow_tested": true,
+    "integration_tested": true
+   },
+   "printers": [
+    {
+     "id": "P-101",
+     "roll_mm": 105,
+     "firmware": "3.4",
+     "status": "ok",
+     "test_print_ok": true
+    },
+    {
+     "id": "P-102",
+     "roll_mm": 105,
+     "firmware": "3.3",
+     "status": "ok",
+     "test_print_ok": true
+    },
+    {
+     "id": "P-103",
+     "roll_mm": 105,
+     "firmware": "3.2",
+     "status": "ok",
+     "test_print_ok": true
+    }
+   ],
+   "attendees": [
+    {
+     "name": "Maja Lindqvist",
+     "company": "Nordlys Energy",
+     "code": "N0001"
+    },
+    {
+     "name": "Tobias Ahlgren",
+     "company": "Nordlys Energy",
+     "code": "N0002"
+    },
+    {
+     "name": "Priya Raman",
+     "company": "Hallbar AB",
+     "code": "N0003"
+    }
+   ]
+  },
+  {
+   "name": "Retail Tech Forum",
+   "customer": "Brightside Conferences",
+   "date": "2026-12-29",
+   "template": "A7",
+   "expected": 400,
+   "first_event": true,
+   "integration": "ticketing",
+   "steps": {
+    "template_approved": true,
+    "attendees_loaded": true,
+    "printers_assigned": true,
+    "checkin_flow_tested": false,
+    "integration_tested": false
+   },
+   "printers": [
+    {
+     "id": "P-201",
+     "roll_mm": 62,
+     "firmware": "3.1",
+     "status": "ok",
+     "test_print_ok": false
+    }
+   ],
+   "attendees": [
+    {
+     "name": "Anna-Katarina von Hohenzollern-Sigmaringen",
+     "company": "Brightside",
+     "code": "B1"
+    },
+    {
+     "name": "Jonas Berg",
+     "company": "",
+     "code": "B2"
+    },
+    {
+     "name": "Jonas Berg",
+     "company": "Brightside",
+     "code": "B2"
+    },
+    {
+     "name": "",
+     "company": "Brightside",
+     "code": "B4"
+    },
+    {
+     "name": "LARS ØSTERGAARD",
+     "company": "Brightside",
+     "code": ""
+    }
+   ]
+  },
+  {
+   "name": "HR Leaders Day",
+   "customer": "Kontor Partners",
+   "date": "2027-01-08",
+   "template": "label62",
+   "expected": 120,
+   "first_event": false,
+   "integration": "none",
+   "steps": {
+    "template_approved": true,
+    "attendees_loaded": false,
+    "printers_assigned": true,
+    "checkin_flow_tested": false,
+    "integration_tested": false
+   },
+   "printers": [
+    {
+     "id": "P-301",
+     "roll_mm": 62,
+     "firmware": "3.3",
+     "status": "ok",
+     "test_print_ok": true
+    },
+    {
+     "id": "P-302",
+     "roll_mm": 62,
+     "firmware": "3.3",
+     "status": "ok",
+     "test_print_ok": true
+    }
+   ],
+   "attendees": []
+  },
+  {
+   "name": "Health Data Expo",
+   "customer": "Kontor Partners",
+   "date": "2026-12-10",
+   "template": "A6",
+   "expected": 300,
+   "first_event": true,
+   "feedback_meeting_done": false,
+   "integration": "ticketing",
+   "steps": {
+    "template_approved": true,
+    "attendees_loaded": true,
+    "printers_assigned": true,
+    "checkin_flow_tested": true,
+    "integration_tested": true
+   },
+   "printers": null,
+   "attendees": []
+  }
+ ],
+ "tickets": [
+  {
+   "id": "T-1041",
+   "customer": "Brightside Conferences",
+   "title": "Scanner does not read QR codes",
+   "status": "escalated",
+   "owner": "Sofie",
+   "last_customer_update": "2026-12-15"
+  },
+  {
+   "id": "T-1044",
+   "customer": "Nordlys Events",
+   "title": "Badge text cut off",
+   "status": "escalated",
+   "owner": "Sofie",
+   "last_customer_update": "2026-12-20"
+  },
+  {
+   "id": "T-1046",
+   "customer": "Kontor Partners",
+   "title": "Cannot log in to admin",
+   "status": "open",
+   "owner": "",
+   "last_customer_update": "2026-12-19"
+  },
+  {
+   "id": "T-1030",
+   "customer": "Nordlys Events",
+   "title": "Invoice question",
+   "status": "closed",
+   "owner": "Sofie",
+   "last_customer_update": "2026-12-02"
+  }
+ ],
+ "contracts": [
+  {
+   "customer": "Nordlys Events",
+   "end": "2027-01-31",
+   "quote_sent": false
+  },
+  {
+   "customer": "Brightside Conferences",
+   "end": "2027-03-31",
+   "quote_sent": false
+  },
+  {
+   "customer": "Kontor Partners",
+   "end": "2027-06-30",
+   "quote_sent": false
+  },
+  {
+   "customer": "Hallbar AB",
+   "end": "2026-12-15",
+   "quote_sent": false
+  },
+  {
+   "customer": "Fjordline Meetings",
+   "end": "2027-01-10",
+   "quote_sent": true
+  },
+  {
+   "customer": "Aurora Summits",
+   "end": "2027-01-15",
+   "quote_sent": false
+  }
+ ],
+ "accounts": [
+  {
+   "customer": "Nordlys Events",
+   "printers": 3,
+   "suggested_printers": 4,
+   "peak_queue_minutes": 14,
+   "events_this_year": 9,
+   "events_last_year": 5,
+   "asked_about_lead_retrieval": true,
+   "has_lead_retrieval": false
+  },
+  {
+   "customer": "Kontor Partners",
+   "printers": 2,
+   "suggested_printers": 2,
+   "peak_queue_minutes": 3,
+   "events_this_year": 4,
+   "events_last_year": 4
+  }
+ ]
+}

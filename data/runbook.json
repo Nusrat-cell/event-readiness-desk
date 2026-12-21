@@ -1,0 +1,63 @@
+[
+ {
+  "title": "Printer says offline",
+  "keywords": [
+   "offline",
+   "not connected",
+   "cannot find printer"
+  ],
+  "steps": [
+   "Check the printer is on the same network name as the iPad, not a guest network.",
+   "Switch the printer off and on, wait 30 seconds for the green light.",
+   "Open the printer page in the app and press reconnect.",
+   "If it still fails, print the network sheet (hold feed for 3 seconds) and send a photo of it."
+  ]
+ },
+ {
+  "title": "Badge text cut off or too small",
+  "keywords": [
+   "cut off",
+   "cropped",
+   "too small",
+   "text does not fit",
+   "overflow"
+  ],
+  "steps": [
+   "Find the longest name in the list and check it against the characters that fit on the template.",
+   "Switch that badge to the two line name layout or the smaller font.",
+   "Run a test print with the longest and the shortest name before opening doors."
+  ]
+ },
+ {
+  "title": "Scanner does not read the code",
+  "keywords": [
+   "scanner",
+   "qr",
+   "barcode",
+   "does not read",
+   "not scanning"
+  ],
+  "steps": [
+   "Check the badge print is dark enough, clean the print head if it is streaky.",
+   "Make sure the code on the badge matches the code in the attendee list for that person.",
+   "Test with another attendee badge, if all fail the problem is the scanner setting.",
+   "Check the scanner is set to the right code type in the app."
+  ]
+ },
+ {
+  "title": "Labels jam or come out blank",
+  "keywords": [
+   "jam",
+   "blank",
+   "paper",
+   "roll",
+   "label"
+  ],
+  "steps": [
+   "Open the lid and check the roll is the right width and sits flat.",
+   "Remove the first few labels, feed new ones and press feed.",
+   "Run the cleaning card through once.",
+   "If blank labels continue, the roll may be the wrong side up, flip it."
+  ]
+ }
+]

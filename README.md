@@ -1,0 +1,37 @@
+# Event Readiness Desk
+
+A small tool for a customer success person at a company that sells badge printers and check-in software to event organisers. The job, as I understand it, is to make sure every event is set up and tested days before the doors open, to answer the phone when something breaks, and to send the renewal quote early enough. This tool puts those three jobs into one weekly plan.
+
+Everything in `data/` is made up (four fictional organisers and a handful of events).
+
+    python -m erd.report data/portfolio.json 2026-12-21
+    python -m pytest
+
+## What it does
+
+- **Badge list check** (`erd/badges.py`). Before anything is printed it looks for blank names, missing or duplicate check-in codes, names too long for the template, and odd characters. Findings come as block, fix or note, because a flat list of 40 warnings is the thing people stop reading.
+- **Printer check** (`erd/printers.py`). Roll width against badge width, firmware, a passed test print, a spare, and whether the number of printers can handle the first rush at the door.
+- **Event readiness** (`erd/readiness.py`). Each event gets a setup deadline of five working days before doors and a red, amber or green status. It also gives the share of events that are on track, to compare with a 90 percent target.
+- **Support desk** (`erd/desk.py`). A complaint like "printer says offline again" is matched to a known fix with steps. Anything unknown comes back with a list of what to collect before calling a developer. Escalations where the customer has heard nothing for more than two days, and tickets with no owner, are listed so nothing gets left behind.
+- **Renewals and growth** (`erd/renewals.py`). Renewal quotes should go out more than 30 days before the contract ends. It lists the late and nearly late ones, first events that still need a feedback meeting within 7 days, and plain reasons to call a customer (a queue at the door, more events than last year, a question about lead retrieval).
+
+## What worked and what didn't
+
+Working in working days was a small thing that mattered. My first version used plain calendar days, and an event on a Monday got a deadline on the Wednesday before, which is a weekend in practice. There is a test for it now.
+
+The first printer check only compared the number of printers with the number of attendees, and it said a single printer was fine for 400 people. I changed it to think about the first part of the doors being open, when most people arrive, and added the spare printer rule.
+
+I also started with one big "readiness score" and dropped it. A number like 72 does not tell anyone what to do on Monday morning. The red, amber, green status with the list of open steps under it does.
+
+What it does not do: it never talks to a real printer or ticketing system, it is all files. The width a name takes on a badge is an estimate from the font size, so the test print step is still needed. The runbook matches keywords, so an unusual phrasing falls through to "collect these things and escalate". The thresholds (5 days, 2 days quiet, 30 days for quotes, 240 badges per printer per hour) are my guesses and are constants at the top of each file so they are easy to change.
+
+## Layout
+
+    erd/badges.py     attendee list checks
+    erd/printers.py   printer fleet checks
+    erd/readiness.py  event status
+    erd/desk.py       triage and quiet escalations
+    erd/renewals.py   quotes, growth signals, feedback meetings
+    erd/report.py     the weekly plan
+    data/             made up portfolio and the runbook
+    tests/            18 tests
