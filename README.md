@@ -18,11 +18,13 @@ Everything in `data/` is made up (four fictional organisers and a handful of eve
 
 ## What worked and what didn't
 
-Working in working days was a small thing that mattered. My first version used plain calendar days, and an event on a Monday got a deadline on the Wednesday before, which is a weekend in practice. There is a test for it now.
+I count deadlines in working days, not calendar days, because a setup deadline that lands on a weekend is not a real deadline. There is a test for it.
 
-The first printer check only compared the number of printers with the number of attendees, and it said a single printer was fine for 400 people. I changed it to think about the first part of the doors being open, when most people arrive, and added the spare printer rule.
+The printer check looks at the first part of the doors being open, when most people arrive, and not at the total number of attendees, so one printer is not called fine for 400 people. There is also a spare printer rule.
 
-I also started with one big "readiness score" and dropped it. A number like 72 does not tell anyone what to do on Monday morning. The red, amber, green status with the list of open steps under it does.
+I chose a red, amber or green status with a list of open steps and not one readiness score, because a number like 72 does not tell anyone what to do on Monday morning.
+
+One of my own tests was wrong. It expected the Nordlys renewal to be "late", but by the dates in the data it was only "soon". I fixed the test and added a separate Aurora Summits contract that really is late, so both cases are covered.
 
 What it does not do: it never talks to a real printer or ticketing system, it is all files. The width a name takes on a badge is an estimate from the font size, so the test print step is still needed. The runbook matches keywords, so an unusual phrasing falls through to "collect these things and escalate". The thresholds (5 days, 2 days quiet, 30 days for quotes, 240 badges per printer per hour) are my guesses and are constants at the top of each file so they are easy to change.
 
